@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101426">
+<title>Лололошка квиз</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="lockScreen">
+  <div class="lock-box">
+    <div class="lock-emoji">🔐</div>
+    <h2>Лололошка квиз</h2>
+    <p>Введи пароль, чтобы играть</p>
+    <input id="lockInput" type="password" placeholder="Пароль" autocomplete="off">
+    <button id="lockBtn" class="btn">Войти</button>
+    <div id="lockError"></div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-badge">🎮 315 вопросов и свой тест</div>
+  <h1>Лололошка <span class="grad">квиз</span></h1>
+  <p class="subtitle">Проверь, насколько ты знаешь вселенную Лололошки и Minecraft</p>
+</header>
+
+<main>
+
+<!-- МЕНЮ -->
+<section id="menuView">
+  <div class="view-head">
+    <h2>Выбирай испытание</h2>
+    <button id="toCustomBtn" class="btn">✏️ Свой тест</button>
+  </div>
+  <div id="seasonGrid" class="season-grid"></div>
+</section>
+
+<!-- ИГРА -->
+<section id="playView" style="display:none">
+  <button id="backBtn" class="btn ghost">← В меню</button>
+  <div class="card">
+    <h3 id="playTitle"></h3>
+    <div class="quiz-progress"><div id="playProgress"></div></div>
+    <p id="playStatus" class="hint"></p>
+    <p id="playQ" class="play-q"></p>
+    <div id="playAnswers"></div>
+    <p id="playWhy" class="explain"></p>
+    <div class="demo-controls">
+      <button id="nextBtn" class="btn" style="display:none">Дальше →</button>
+    </div>
+    <div id="playResult" class="result-box"></div>
+  </div>
+</section>
+
+<!-- СВОЙ ТЕСТ -->
+<section id="customView" style="display:none">
+  <button id="customBackBtn" class="btn ghost">← В меню</button>
+  <div class="card">
+    <h3>✏️ Свой тест</h3>
+    <p class="hint" id="customCount"></p>
+    <div id="customList"></div>
+
+    <h3>Добавить вопрос</h3>
+    <input id="cQ" type="text" class="field" placeholder="Вопрос">
+    <input id="cA1" type="text" class="field" placeholder="Вариант 1 (правильный?)">
+    <input id="cA2" type="text" class="field" placeholder="Вариант 2">
+    <input id="cA3" type="text" class="field" placeholder="Вариант 3">
+    <input id="cA4" type="text" class="field" placeholder="Вариант 4">
+    <div class="per-controls">
+      Правильный:
+      <label><input type="radio" name="cCorrect" value="0" checked> 1</label>
+      <label><input type="radio" name="cCorrect" value="1"> 2</label>
+      <label><input type="radio" name="cCorrect" value="2"> 3</label>
+      <label><input type="radio" name="cCorrect" value="3"> 4</label>
+    </div>
+    <input id="cWhy" type="text" class="field" placeholder="Пояснение (необязательно)">
+    <div class="demo-controls">
+      <button id="addCustomBtn" class="btn">➕ Добавить</button>
+      <button id="playCustomBtn" class="btn" style="display:none">▶ Играть в свой тест</button>
+    </div>
+    <p id="customMsg" class="hint"></p>
+
+    <h3>Поделиться с другом</h3>
+    <div class="demo-controls">
+      <button id="exportFileBtn" class="btn">📄 Скачать файлом .json</button>
+      <button id="exportCodeBtn" class="btn">🔗 Дать код</button>
+    </div>
+    <textarea id="shareCode" class="field mono" rows="3" readonly style="display:none"></textarea>
+
+    <h3>Забрать тест друга</h3>
+    <p class="hint">Открой файл, который прислал друг, или вставь его код:</p>
+    <input id="importFile" type="file" accept=".json">
+    <textarea id="importCode" class="field mono" rows="3" placeholder="Сюда вставь код от друга"></textarea>
+    <button id="importCodeBtn" class="btn">📥 Импортировать код</button>
+  </div>
+</section>
+
+</main>
+
+<footer>Лололошка квиз • играли — вспомнили — победили 😉</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
